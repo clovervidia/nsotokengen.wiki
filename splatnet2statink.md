@@ -1,4 +1,21 @@
-Getting splatnet2statink to use nsotokengen to generate f tokens is pretty simple. You just need to modify two functions in `iksm.py`.
+Getting splatnet2statink to use nsotokengen to generate f tokens is pretty simple.
+
+If you're running version 1.8.0 or later, `iksm.py` has been updated to use the imink API rather than the flapg API, so all you have to do is change the address that's used.
+
+Locate `call_imink_api` in `iksm.py`. There's a line in there that sends a POST request to `https://api.imink.app/f`. Just replace that address with `http://localhost:8080/f`, and you're done.
+
+You might also want to add a confirmation like this right at the start of the function:
+
+```python
+if step == 1:
+	input("Please ensure that nsotokengen is running, then hit Enter. ")
+```
+
+That's just to serve as a reminder to start nsotokengen before splatnet2statink tries to use it.
+
+---
+
+If you're running an older version, you have to change a bit more, but it's still pretty simple. You just need to modify two functions in `iksm.py`.
 
 First, locate `get_hash_from_s2s_api`, and remove the entire function. It's no longer needed.
 
